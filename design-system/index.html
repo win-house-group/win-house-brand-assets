@@ -3,13 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Win-House Design System v3.18.0</title>
+<title>Win-House Design System v3.19.0</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Antonio:wght@300;400;500;600;700&family=Noto+Sans+TC:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* ============================================================
-   Win-House Design System v3.18.0 (Tri-lingual, WINGO storytelling)
+   Win-House Design System v3.19.0 (Tri-lingual, WINGO storytelling)
    繁中 · 简中 · English
    Last Updated: 2026-06-28
    ============================================================ */
@@ -57,7 +57,7 @@
   --surface-2: #FAFAFA;
   --surface-3: #FFFFFF;
   --text-1: #1A1A1A;
-  --text-2: #737373;
+  --text-2: #5C5C5C;   /* v3.19.0: was #737373 */
   --text-3: #A3A3A3;
   --border: #E5E5E5;
   --border-strong: #D4D4D4;
@@ -77,11 +77,24 @@
   --font-ui: 'Inter', sans-serif;
 
   /* Spacing */
-  --sp-1: 4px; --sp-2: 8px; --sp-3: 13px; --sp-4: 17px;
-  --sp-5: 25px; --sp-6: 34px; --sp-7: 50px; --sp-8: 67px; --sp-9: 92px;
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px;
+  --sp-5: 24px; --sp-6: 32px; --sp-7: 48px; --sp-8: 64px; --sp-9: 96px;   /* v3.19.0: strict 4px grid */
 
   /* Radius */
   --r-sm: 4px; --r-md: 8px; --r-lg: 16px; --r-xl: 28px; --r-2xl: 32px; --r-pill: 9999px;
+  --r-card: 28px;   /* v3.19.0: the one card/panel radius */
+
+  /* v3.19.0 — text, tags, glass dashboard */
+  --gold-ink: #8A5820;
+  --tag-up: #476A18; --tag-warn: #8A5820; --tag-down: #B02A26; --tag-neutral: #1A1A1A; --tag-text: #FFFFFF;
+  --canvas: #E9E6E1;
+  --glow-gold: rgba(223,156,65,0.40);
+  --glow-ink: rgba(26,26,26,0.14);
+  --glass: rgba(255,255,255,0.78);
+  --glass-edge: rgba(255,255,255,0.60);
+  --glass-blur: 12px;
+  --glass-shadow: 0 4px 24px rgba(0,0,0,0.06), 0 1px 4px rgba(0,0,0,0.04), inset 0 1px 0 rgba(255,255,255,0.5);
+  --bar-mute: #D6D3CE;
 }
 
 /* Lang-specific font */
@@ -109,9 +122,9 @@ html { scroll-behavior: smooth; }
 body {
   background: var(--page-bg);
   color: var(--text-1);
-  font-size: 14px;
+  font-size: 16px;
   line-height: 1.6;
-  font-weight: 300;
+  font-weight: 400;
   min-height: 100vh;
 }
 
@@ -221,10 +234,9 @@ body {
 }
 .section-eyebrow {
   font-family: var(--font-ui);
-  font-size: 11px; font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.15em;
-  color: var(--gold-hover);
+  font-size: 13px; font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--gold-ink);
   margin-bottom: var(--sp-3);
 }
 .section-title {
@@ -635,7 +647,7 @@ html[data-lang="en"] .domain-name { font-family: var(--font-ui); }
 }
 .type-h1 { font-weight: 500; font-size: 36px; line-height: 1.3; letter-spacing: 0.01em; }
 .type-h2 { font-weight: 400; font-size: 24px; line-height: 1.4; }
-.type-body { font-size: 14px; font-weight: 300; line-height: 1.7; color: var(--text-2); }
+.type-body { font-size: 16px; font-weight: 400; line-height: 1.7; color: var(--text-2); }
 .type-mono {
   font-family: var(--font-ui);
   font-size: 13px; font-weight: 500;
@@ -643,9 +655,8 @@ html[data-lang="en"] .domain-name { font-family: var(--font-ui); }
 }
 .type-label {
   font-family: var(--font-ui);
-  font-size: 11px; font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
+  font-size: 13px; font-weight: 600;
+  letter-spacing: 0.02em;
 }
 
 /* BUTTONS */
@@ -665,9 +676,9 @@ html[data-lang="en"] .domain-name { font-family: var(--font-ui); }
 }
 .btn:active { transform: scale(0.97); }
 .btn-primary { background: var(--text-1); color: var(--bg); }
-.btn-primary:hover { background: var(--gold); color: #FFFFFF; }
-.btn-gold { background: var(--gold); color: #FFFFFF; }
-.btn-gold:hover { background: var(--gold-hover); }
+.btn-primary:hover { background: var(--gold); color: #1A1A1A; }
+.btn-gold { background: var(--gold); color: #1A1A1A; }
+.btn-gold:hover { background: var(--data-gold-light); }
 .btn-secondary {
   background: transparent; color: var(--text-1);
   border-color: var(--border-strong);
@@ -765,31 +776,30 @@ html[data-lang="en"] .domain-name { font-family: var(--font-ui); }
 }
 .stat-delta {
   font-family: var(--font-ui);
-  font-size: 11px; font-weight: 600;
+  font-size: 13px; font-weight: 600;
   margin-top: var(--sp-3);
   display: inline-block;
   padding: 4px 12px;
-  border-radius: var(--r-sm);
+  border-radius: var(--r-pill);
   letter-spacing: 0.02em;
 }
-.stat-delta.up { color: #FFFFFF; background: var(--sem-up); }     /* Western: green = up */
-.stat-delta.down { color: #FFFFFF; background: var(--sem-down); } /* Western: red = down */
-.stat-delta.warn { color: #FFFFFF; background: var(--sem-warn); } /* warn = yellow */
+.stat-delta.up { color: #FFFFFF; background: var(--tag-up); }     /* Western: green = up */
+.stat-delta.down { color: #FFFFFF; background: var(--tag-down); } /* Western: red = down */
+.stat-delta.warn { color: #FFFFFF; background: var(--tag-warn); } /* warn = yellow */
 
 /* TAGS */
 .tag-row { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-bottom: var(--sp-3); }
 .tag {
   font-family: var(--font-ui);
-  font-size: 11px; font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 13px; font-weight: 600;
+  letter-spacing: 0.02em;
   padding: 4px 12px;
-  border-radius: var(--r-sm);
+  border-radius: var(--r-pill);
   border: 1px solid transparent;
   background: var(--text-1);
   color: var(--bg);
 }
-.tag-gold { background: var(--data-gold); color: #FFFFFF; }
+.tag-gold { background: var(--tag-warn); color: #FFFFFF; }
 .tag-solid { background: var(--text-1); color: var(--bg); }
 .tag-slate { background: var(--surface-1); color: var(--text-2); border: 1px solid var(--border); }
 .tag-red { background: rgba(225,37,27,0.08); color: var(--logo-red); border-color: transparent; }
@@ -1474,14 +1484,15 @@ html[data-lang="en"] .wingo-origin-label { font-family: var(--font-ui); }
 .table-tag {
   display: inline-block;
   font-family: var(--font-ui);
-  font-size: 11px; font-weight: 600;
-  letter-spacing: 0.04em;
-  padding: 3px 10px;
+  font-size: 13px; font-weight: 600;
+  letter-spacing: 0.02em;
+  padding: 4px 12px;
   border-radius: 9999px;
+  color: var(--tag-text);
 }
-.table-tag.ok  { background: rgba(93,135,34,0.12);  color: var(--sem-green); }
-.table-tag.low { background: rgba(223,156,65,0.14); color: var(--gold-hover); }
-.table-tag.out { background: rgba(201,48,44,0.10);  color: var(--sem-red); }
+.table-tag.ok  { background: var(--tag-up); }
+.table-tag.low { background: var(--tag-warn); }
+.table-tag.out { background: var(--tag-down); }
 
 .token-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 13px; background: var(--bg); border: 1px solid var(--card-border); border-radius: var(--r-lg); overflow: hidden; }
 .token-table th,
@@ -1538,6 +1549,43 @@ html[data-lang="en"] .wingo-origin-label { font-family: var(--font-ui); }
   .dodont-grid { grid-template-columns: 1fr; }
   .topnav { padding: var(--sp-3) var(--sp-4); }
 }
+
+/* GLASS DASHBOARD (v3.19.0) */
+.gd-stage{position:relative;overflow:hidden;background:var(--canvas);border-radius:var(--r-card);padding:var(--sp-6);margin-top:var(--sp-5);color:var(--text-1)}
+.gd-stage::before,.gd-stage::after{content:"";position:absolute;border-radius:50%;filter:blur(56px);pointer-events:none}
+.gd-stage::before{width:420px;height:420px;left:-90px;top:-150px;background:var(--glow-gold)}
+.gd-stage::after{width:380px;height:380px;right:-70px;bottom:-170px;background:var(--glow-ink)}
+.gd-stage>*{position:relative}
+.gd-glass{background:var(--glass);-webkit-backdrop-filter:blur(var(--glass-blur)) saturate(1.4);backdrop-filter:blur(var(--glass-blur)) saturate(1.4);box-shadow:var(--glass-shadow);border-radius:var(--r-card)}
+.gd-nav{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3);flex-wrap:wrap;margin-bottom:var(--sp-5)}
+.gd-wm{font:600 26px/1 var(--font-display);letter-spacing:.01em}
+.gd-seg{display:flex;padding:4px;border-radius:var(--r-pill)}
+.gd-seg span{font-size:14px;font-weight:500;line-height:1;padding:10px 20px;border-radius:var(--r-pill)}
+.gd-seg .on{background:var(--text-1);color:#FFFFFF}
+.gd-chip{display:inline-block;padding:5px 12px;border-radius:var(--r-pill);background:var(--tag-neutral);color:var(--tag-text);font:600 13px/1.2 var(--font-ui)}
+.gd-chip.up{background:var(--tag-up)}.gd-chip.dn{background:var(--tag-down)}.gd-chip.wn{background:var(--tag-warn)}
+.gd-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--sp-4)}
+.gd-k{padding:var(--sp-5);display:flex;flex-direction:column;gap:var(--sp-3);min-height:150px}
+.gd-kl{font-size:14px;font-weight:500;color:var(--text-2)}
+.gd-kv{font:600 40px/1 var(--font-ui);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.gd-kv small{font-size:16px;font-weight:500;color:var(--text-2);margin-left:4px}
+.gd-k .gd-chip{align-self:flex-start;margin-top:auto}
+.gd-w2{grid-column:span 2;padding:var(--sp-5);min-height:250px;display:flex;flex-direction:column}
+.gd-w2 h4{font-size:20px;font-weight:500;line-height:1.3;margin-bottom:var(--sp-4)}
+.gd-chart{flex:1;display:flex;align-items:flex-end;gap:8px;min-height:150px}
+.gd-chart i{display:block;flex:1;border-radius:6px 6px 2px 2px;background:var(--bar-mute)}
+.gd-chart i.cur{background:var(--gold)}
+.gd-hrow{display:grid;grid-template-columns:88px 1fr 44px;align-items:center;gap:var(--sp-3);margin-bottom:14px;font-size:15px;font-weight:500}
+.gd-ht{height:14px;display:block}
+.gd-ht i{display:block;height:100%;border-radius:var(--r-pill);background:var(--text-1)}
+.gd-hv{text-align:right;font:600 14px/1 var(--font-ui);font-variant-numeric:tabular-nums}
+.gd-dock{display:flex;gap:var(--sp-2);padding:8px;border-radius:var(--r-pill);width:max-content;max-width:100%;margin:var(--sp-5) auto 0}
+.gd-rules{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-4);margin-top:var(--sp-5)}
+.gd-rules>div{background:var(--surface-1);border-radius:var(--r-lg);padding:var(--sp-5)}
+.gd-rules h4{font-size:16px;font-weight:600;margin-bottom:var(--sp-2)}
+.gd-rules li{margin-left:1.2em;line-height:1.8;color:var(--text-2)}
+@media (max-width:900px){.gd-grid{grid-template-columns:repeat(2,1fr)}.gd-rules{grid-template-columns:1fr}}
+@media (max-width:560px){.gd-grid{grid-template-columns:1fr}.gd-w2{grid-column:auto}.gd-stage{padding:var(--sp-4)}}
 </style>
 </head>
 <body>
@@ -1551,7 +1599,7 @@ html[data-lang="en"] .wingo-origin-label { font-family: var(--font-ui); }
       src="https://win-house-group.github.io/win-house-brand-assets/Win-House-Group-bk.png"
       alt="Win-House Group"
       onerror="this.onerror=null;this.src='https://win-house-group.github.io/win-house-brand-assets/Win-House-Group-bk.png';" />
-    <span class="brand-version">DS v3.18.0</span>
+    <span class="brand-version">DS v3.19.0</span>
   </div>
   <div class="lang-switch" role="group" aria-label="Language">
     <button data-lang-btn="zh-Hant" class="active">繁中</button>
@@ -1626,6 +1674,11 @@ html[data-lang="en"] .wingo-origin-label { font-family: var(--font-ui); }
       <span data-lang-zh-hans>仪表板规范</span>
       <span data-lang-en>Dashboard</span>
     </a>
+    <a href="#glass">
+      <span data-lang-zh-hant>玻璃儀表板</span>
+      <span data-lang-zh-hans>玻璃仪表板</span>
+      <span data-lang-en>Glass Dashboard</span>
+    </a>
     <a href="#docpdf">
       <span data-lang-zh-hant>PDF統一規範</span>
       <span data-lang-zh-hans>PDF统一规范</span>
@@ -1661,7 +1714,7 @@ html[data-lang="en"] .wingo-origin-label { font-family: var(--font-ui); }
 
     <!-- OVERVIEW -->
     <section id="overview" class="section">
-      <div class="section-eyebrow">v3.18.0 · Unified PDF Edition</div>
+      <div class="section-eyebrow">v3.19.0 · Glass Dashboard Edition</div>
       <h1 class="section-title">Design System</h1>
       <div class="section-subtitle">
         <span data-lang-zh-hant>Win-House 集團視覺語言 — 統一強制準則</span>
@@ -1669,9 +1722,9 @@ html[data-lang="en"] .wingo-origin-label { font-family: var(--font-ui); }
         <span data-lang-en>Win-House Group Visual Language — Mandatory Unified Standard</span>
       </div>
       <p class="section-intro">
-        <span data-lang-zh-hant>v3.15.0 為文浩集團統一視覺準則,適用於所有 frontend 介面、內部工具、對外網站、簡報範本、AI 生成素材與跨語系頁面。本文件為強制規範,取代過往所有版本。任何 AI、設計師、外包合作夥伴產出 Win-House 視覺素材前,必須先讀取本規範並嚴格遵循。</span>
-        <span data-lang-zh-hans>v3.15.0 为文浩集团统一视觉准则,适用于所有 frontend 界面、内部工具、对外网站、演示模板、AI 生成素材与跨语种页面。本文件为强制规范,取代过往所有版本。任何 AI、设计师、外包合作伙伴产出 Win-House 视觉素材前,必须先读取本规范并严格遵循。</span>
-        <span data-lang-en>v3.15.0 is the unified visual standard for Win-House Group, applicable to all frontend interfaces, internal tools, external websites, presentation templates, AI-generated assets, and multilingual pages. This is a mandatory specification superseding all previous versions. Any AI, designer, or third-party partner producing visual materials for Win-House must read this specification first and follow it strictly.</span>
+        <span data-lang-zh-hant>v3.19.0 為文浩集團統一視覺準則,適用於所有 frontend 介面、內部工具、對外網站、簡報範本、AI 生成素材與跨語系頁面。本文件為強制規範,取代過往所有版本。任何 AI、設計師、外包合作夥伴產出 Win-House 視覺素材前,必須先讀取本規範並嚴格遵循。</span>
+        <span data-lang-zh-hans>v3.19.0 为文浩集团统一视觉准则,适用于所有 frontend 界面、内部工具、对外网站、演示模板、AI 生成素材与跨语种页面。本文件为强制规范,取代过往所有版本。任何 AI、设计师、外包合作伙伴产出 Win-House 视觉素材前,必须先读取本规范并严格遵循。</span>
+        <span data-lang-en>v3.19.0 is the unified visual standard for Win-House Group, applicable to all frontend interfaces, internal tools, external websites, presentation templates, AI-generated assets, and multilingual pages. This is a mandatory specification superseding all previous versions. Any AI, designer, or third-party partner producing visual materials for Win-House must read this specification first and follow it strictly.</span>
       </p>
 
       <!-- AI REF -->
@@ -1784,7 +1837,7 @@ html[data-lang="en"] .wingo-origin-label { font-family: var(--font-ui); }
         <div class="swatch"><div class="swatch-color" style="background:#F5F5F5"></div><div class="swatch-name">Surface 1</div><div class="swatch-hex">#F5F5F5</div><div class="swatch-role">--surface-1</div></div>
         <div class="swatch"><div class="swatch-color" style="background:#FAFAFA"></div><div class="swatch-name">Surface 2</div><div class="swatch-hex">#FAFAFA</div><div class="swatch-role">--surface-2</div></div>
         <div class="swatch"><div class="swatch-color" style="background:#1A1A1A"></div><div class="swatch-name">Text Primary</div><div class="swatch-hex">#1A1A1A</div><div class="swatch-role">--text-1</div></div>
-        <div class="swatch"><div class="swatch-color" style="background:#737373"></div><div class="swatch-name">Text Secondary</div><div class="swatch-hex">#737373</div><div class="swatch-role">--text-2</div></div>
+        <div class="swatch"><div class="swatch-color" style="background:#5C5C5C"></div><div class="swatch-name">Text Secondary</div><div class="swatch-hex">#5C5C5C</div><div class="swatch-role">--text-2</div></div>
         <div class="swatch"><div class="swatch-color" style="background:#E5E5E5"></div><div class="swatch-name">Border</div><div class="swatch-hex">#E5E5E5</div><div class="swatch-role">--border</div></div>
       </div>
 
@@ -2088,7 +2141,7 @@ html[data-lang="en"] .wingo-origin-label { font-family: var(--font-ui); }
         </div>
       </div>
       <div class="type-row">
-        <div class="type-meta"><strong>Body · Inter + Noto</strong>300 · 14px / 1.7</div>
+        <div class="type-meta"><strong>Body · Inter + Noto</strong>400 · 16px / 1.7</div>
         <div class="type-body">
           <span data-lang-zh-hant>Win-House 自 1987 年起專注被動電子元件代理,代理 TDK、InvenSense、TDK-Lambda、Kingbright、Landwin、Everlight 等 22 個品牌,於亞洲設有十四個營運據點。</span>
           <span data-lang-zh-hans>Win-House 自 1987 年起专注被动电子元件代理,代理 TDK、InvenSense、TDK-Lambda、Kingbright、Landwin、Everlight 等 22 个品牌,于亚洲设有十四个营运据点。</span>
@@ -2105,7 +2158,7 @@ html[data-lang="en"] .wingo-origin-label { font-family: var(--font-ui); }
         <div class="type-mono">C1608X7R1H104K / MLF2012A1R0KTD25 / 2026-Q2</div>
       </div>
       <div class="type-row">
-        <div class="type-meta"><strong>Label · Inter</strong>600 · 11px · 0.1em</div>
+        <div class="type-meta"><strong>Label · Inter</strong>600 · 13px · 0.02em</div>
         <div class="type-label">AUTHORIZED DISTRIBUTOR · TDK GROUP</div>
       </div>
     </section>
@@ -2120,20 +2173,20 @@ html[data-lang="en"] .wingo-origin-label { font-family: var(--font-ui); }
         <span data-lang-en>Spacing & Radius System</span>
       </div>
       <p class="section-intro">
-        <span data-lang-zh-hant>以 4px 為基底節奏,v3.14.0 起整體留白上調約 5% 提升呼吸感。Section 級約 50-92px;Card 級約 25-34px;元件內距約 8-17px。標籤(.tag)內距維持原值 4px / 12px 不受影響。標示軸線以<strong>深灰為主</strong>,僅最大值(sp-9)以金色點綴,呼應「黑灰 80% / 金 20%」配色比例。</span>
-        <span data-lang-zh-hans>以 4px 为基底节奏,v3.14.0 起整体留白上调约 5% 提升呼吸感。Section 级约 50-92px;Card 级约 25-34px;组件内距约 8-17px。标签(.tag)内距维持原值 4px / 12px 不受影响。标示轴线以<strong>深灰为主</strong>,仅最大值(sp-9)以金色点缀,呼应「黑灰 80% / 金 20%」配色比例。</span>
-        <span data-lang-en>Built on a 4px base rhythm; from v3.14.0 overall whitespace is scaled up ~5% for added breathing room. Sections ~50-92px; cards ~25-34px; component padding ~8-17px. Tag (.tag) padding is held at its original 4px / 12px and unaffected. Indicator bars are <strong>primarily dark gray</strong>, with only the largest (sp-9) accented in gold — echoing the "80% black-gray / 20% gold" color ratio.</span>
+        <span data-lang-zh-hant>以 4px 為基底節奏,v3.19.0 起回到嚴格 4 的倍數。Section 級 48-96px;Card 級 24-32px;元件內距 8-16px。標籤(.tag)內距維持原值 4px / 12px 不受影響。標示軸線以<strong>深灰為主</strong>,僅最大值(sp-9)以金色點綴,呼應「黑灰 80% / 金 20%」配色比例。</span>
+        <span data-lang-zh-hans>以 4px 为基底节奏,v3.19.0 起回到严格 4 的倍数。Section 级 48-96px;Card 级 24-32px;组件内距 8-16px。标签(.tag)内距维持原值 4px / 12px 不受影响。标示轴线以<strong>深灰为主</strong>,仅最大值(sp-9)以金色点缀,呼应「黑灰 80% / 金 20%」配色比例。</span>
+        <span data-lang-en>Built on a 4px base rhythm; from v3.19.0 spacing returns to strict multiples of 4. Sections 48-96px; cards 24-32px; component padding 8-16px. Tag (.tag) padding is held at its original 4px / 12px and unaffected. Indicator bars are <strong>primarily dark gray</strong>, with only the largest (sp-9) accented in gold — echoing the "80% black-gray / 20% gold" color ratio.</span>
       </p>
       <div class="spacing-demo">
         <div class="spacing-bar"><div class="bar" style="width:4px;height:60px;"></div><div class="label">4 · sp-1</div></div>
         <div class="spacing-bar"><div class="bar" style="width:8px;height:60px;"></div><div class="label">8 · sp-2</div></div>
-        <div class="spacing-bar"><div class="bar" style="width:13px;height:60px;"></div><div class="label">13 · sp-3</div></div>
-        <div class="spacing-bar"><div class="bar" style="width:17px;height:60px;"></div><div class="label">17 · sp-4</div></div>
-        <div class="spacing-bar"><div class="bar" style="width:25px;height:60px;"></div><div class="label">25 · sp-5</div></div>
-        <div class="spacing-bar"><div class="bar" style="width:34px;height:60px;"></div><div class="label">34 · sp-6</div></div>
-        <div class="spacing-bar"><div class="bar" style="width:50px;height:60px;"></div><div class="label">50 · sp-7</div></div>
-        <div class="spacing-bar"><div class="bar" style="width:67px;height:60px;"></div><div class="label">67 · sp-8</div></div>
-        <div class="spacing-bar"><div class="bar bar-gold" style="width:92px;height:60px;"></div><div class="label">92 · sp-9</div></div>
+        <div class="spacing-bar"><div class="bar" style="width:12px;height:60px;"></div><div class="label">12 · sp-3</div></div>
+        <div class="spacing-bar"><div class="bar" style="width:16px;height:60px;"></div><div class="label">16 · sp-4</div></div>
+        <div class="spacing-bar"><div class="bar" style="width:24px;height:60px;"></div><div class="label">24 · sp-5</div></div>
+        <div class="spacing-bar"><div class="bar" style="width:32px;height:60px;"></div><div class="label">32 · sp-6</div></div>
+        <div class="spacing-bar"><div class="bar" style="width:48px;height:60px;"></div><div class="label">48 · sp-7</div></div>
+        <div class="spacing-bar"><div class="bar" style="width:64px;height:60px;"></div><div class="label">64 · sp-8</div></div>
+        <div class="spacing-bar"><div class="bar bar-gold" style="width:96px;height:60px;"></div><div class="label">96 · sp-9</div></div>
       </div>
       <div class="subhead" style="margin-top:var(--sp-7);">
         <span data-lang-zh-hant>圓角 · Radius</span>
@@ -3362,6 +3415,41 @@ html[data-lang="en"] .wingo-origin-label { font-family: var(--font-ui); }
     </section>
 
     <!-- TOKEN TABLE -->
+    <!-- GLASS DASHBOARD (v3.19.0) -->
+    <section id="glass" class="section">
+      <div class="section-eyebrow">v3.19.0 · Pattern</div>
+      <h2 class="section-title">Glass Dashboard</h2>
+      <div class="section-subtitle">
+        <span data-lang-zh-hant>玻璃儀表板 · 所有面板統一用高遮蔽玻璃</span><span data-lang-zh-hans>玻璃仪表板 · 所有面板统一用高遮蔽玻璃</span><span data-lang-en>One panel type · high-opacity glass on a warm-gray canvas</span>
+      </div>
+      <div class="gd-stage">
+        <div class="gd-nav">
+          <div class="gd-wm">WIN-HOUSE</div>
+          <div class="gd-seg gd-glass"><span class="on"><span data-lang-zh-hant>總覽</span><span data-lang-zh-hans>总览</span><span data-lang-en>Overview</span></span><span><span data-lang-zh-hant>案件</span><span data-lang-zh-hans>案件</span><span data-lang-en>Cases</span></span><span><span data-lang-zh-hant>庫存</span><span data-lang-zh-hans>库存</span><span data-lang-en>Stock</span></span></div>
+          <div class="gd-chip"><span data-lang-zh-hant>每日更新</span><span data-lang-zh-hans>每日更新</span><span data-lang-en>Updated daily</span></div>
+        </div>
+        <div class="gd-grid">
+          <div class="gd-k gd-glass"><div class="gd-kl"><span data-lang-zh-hant>本月營收</span><span data-lang-zh-hans>本月营收</span><span data-lang-en>Revenue</span></div><div class="gd-kv">3,480<small><span data-lang-zh-hant>萬</span><span data-lang-zh-hans>万</span><span data-lang-en>×10k</span></small></div><span class="gd-chip up">▲ 12.4%</span></div>
+          <div class="gd-k gd-glass"><div class="gd-kl"><span data-lang-zh-hant>毛利率</span><span data-lang-zh-hans>毛利率</span><span data-lang-en>Gross margin</span></div><div class="gd-kv">22.6<small>%</small></div><span class="gd-chip dn">▼ 1.8 pt</span></div>
+          <div class="gd-k gd-glass"><div class="gd-kl"><span data-lang-zh-hant>Design-in 案件</span><span data-lang-zh-hans>Design-in 案件</span><span data-lang-en>Design-in cases</span></div><div class="gd-kv">47</div><span class="gd-chip up">▲ 6</span></div>
+          <div class="gd-k gd-glass"><div class="gd-kl"><span data-lang-zh-hant>風險庫存</span><span data-lang-zh-hans>风险库存</span><span data-lang-en>Risk stock</span></div><div class="gd-kv">1.4<small><span data-lang-zh-hant>個月</span><span data-lang-zh-hans>个月</span><span data-lang-en>mo</span></small></div><span class="gd-chip wn"><span data-lang-zh-hant>警示</span><span data-lang-zh-hans>警示</span><span data-lang-en>Warning</span></span></div>
+          <div class="gd-w2 gd-glass"><h4><span data-lang-zh-hant>月營收趨勢</span><span data-lang-zh-hans>月营收趋势</span><span data-lang-en>Monthly revenue</span></h4><div class="gd-chart" role="img" aria-label="Monthly revenue rising to a peak in the current month"><i class="" style="height:52%"></i><i class="" style="height:41%"></i><i class="" style="height:58%"></i><i class="" style="height:63%"></i><i class="" style="height:60%"></i><i class="" style="height:71%"></i><i class="" style="height:66%"></i><i class="" style="height:78%"></i><i class="" style="height:74%"></i><i class="" style="height:83%"></i><i class="" style="height:88%"></i><i class="cur" style="height:96%"></i></div></div>
+          <div class="gd-w2 gd-glass"><h4><span data-lang-zh-hant>應用領域占比</span><span data-lang-zh-hans>应用领域占比</span><span data-lang-en>Share by application</span></h4><div class="gd-hrow"><span><span data-lang-zh-hant>網通</span><span data-lang-zh-hans>网通</span><span data-lang-en>Networking</span></span><span class="gd-ht"><i style="width:100%;opacity:1"></i></span><span class="gd-hv">38%</span></div><div class="gd-hrow"><span><span data-lang-zh-hant>工業</span><span data-lang-zh-hans>工业</span><span data-lang-en>Industrial</span></span><span class="gd-ht"><i style="width:63%;opacity:0.72"></i></span><span class="gd-hv">24%</span></div><div class="gd-hrow"><span><span data-lang-zh-hant>車用</span><span data-lang-zh-hans>车用</span><span data-lang-en>Automotive</span></span><span class="gd-ht"><i style="width:47%;opacity:0.52"></i></span><span class="gd-hv">18%</span></div><div class="gd-hrow"><span><span data-lang-zh-hant>光通訊</span><span data-lang-zh-hans>光通讯</span><span data-lang-en>Optical</span></span><span class="gd-ht"><i style="width:32%;opacity:0.36"></i></span><span class="gd-hv">12%</span></div><div class="gd-hrow"><span><span data-lang-zh-hant>其他</span><span data-lang-zh-hans>其他</span><span data-lang-en>Others</span></span><span class="gd-ht"><i style="width:21%;opacity:0.24"></i></span><span class="gd-hv">8%</span></div></div>
+        </div>
+        <div class="gd-dock gd-glass"><button class="btn btn-primary"><span data-lang-zh-hant>匯出報表</span><span data-lang-zh-hans>导出报表</span><span data-lang-en>Export report</span></button><button class="btn btn-ghost"><span data-lang-zh-hant>篩選</span><span data-lang-zh-hans>筛选</span><span data-lang-en>Filter</span></button></div>
+      </div>
+      <div class="gd-rules">
+        <div><h4><span data-lang-zh-hant>用在</span><span data-lang-zh-hans>用在</span><span data-lang-en>Use for</span></h4><ul>
+          <li><span data-lang-zh-hant>KPI 儀表板、案件儀表板</span><span data-lang-zh-hans>KPI 仪表板、案件仪表板</span><span data-lang-en>KPI and case dashboards</span></li>
+          <li><span data-lang-zh-hant>內部工具首頁、簡報展示</span><span data-lang-zh-hans>内部工具首页、演示展示</span><span data-lang-en>Internal-tool home screens, presentations</span></li>
+        </ul></div>
+        <div><h4><span data-lang-zh-hant>不用在</span><span data-lang-zh-hans>不用在</span><span data-lang-en>Not for</span></h4><ul>
+          <li><span data-lang-zh-hant>長文、表單、官網內頁</span><span data-lang-zh-hans>长文、表单、官网内页</span><span data-lang-en>Long text, forms, website inner pages</span></li>
+          <li><span data-lang-zh-hant>PDF 與列印稿</span><span data-lang-zh-hans>PDF 与打印稿</span><span data-lang-en>PDFs and print</span></li>
+        </ul></div>
+      </div>
+    </section>
+
     <!-- PDF STANDARD · UNIFIED (v3.18.0) -->
     <section id="docpdf" class="section">
       <div class="section-eyebrow">12 · Pattern · Minimal Editorial</div>
@@ -3512,7 +3600,7 @@ html[data-lang="en"] .wingo-origin-label { font-family: var(--font-ui); }
             <span data-lang-zh-hans>主文字</span>
             <span data-lang-en>Primary text</span>
           </td></tr>
-          <tr><td class="token">--text-2</td><td class="value">#737373</td><td>
+          <tr><td class="token">--text-2</td><td class="value">#5C5C5C</td><td>
             <span data-lang-zh-hant>次文字</span>
             <span data-lang-zh-hans>次文字</span>
             <span data-lang-en>Secondary text</span>
@@ -3563,7 +3651,7 @@ html[data-lang="en"] .wingo-origin-label { font-family: var(--font-ui); }
     </section>
 
     <div class="foot">
-      <div>WIN-HOUSE GROUP · DESIGN SYSTEM v3.15.0 · 2026-06-29</div>
+      <div>WIN-HOUSE GROUP · DESIGN SYSTEM v3.19.0 · 2026-12-11</div>
       <div>TRI-LINGUAL · 繁中 · 简中 · EN</div>
     </div>
 

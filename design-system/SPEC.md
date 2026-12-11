@@ -1,19 +1,19 @@
-# Win-House Design System v3.18.0 · Official Specification
+# Win-House Design System v3.19.0 · Official Specification
 
-**版本** Version: v3.18.0 (Production)
+**版本** Version: v3.19.0 (Production)
 **狀態** Status: Active · Mandatory
-**最後更新** Last Updated: 2026-08-18
+**最後更新** Last Updated: 2026-12-11
 **規範負責人** Owner: Tim Fan, CEO, Win-House Group
 
 ---
 
 ## ⚠️ 強制聲明 · MANDATORY NOTICE · 强制声明
 
-**[繁中]** 本規範為文浩集團統一視覺準則,適用於所有 frontend 介面、內部工具、對外網站、簡報範本、AI 生成素材與跨語系頁面。任何 AI、設計師、外包合作夥伴產出 Win-House 視覺素材前,**必須先讀取本規範**並嚴格遵循。本文件取代過往所有版本(v2、v3.0–v3.17.x 全部廢止)。
+**[繁中]** 本規範為文浩集團統一視覺準則,適用於所有 frontend 介面、內部工具、對外網站、簡報範本、AI 生成素材與跨語系頁面。任何 AI、設計師、外包合作夥伴產出 Win-House 視覺素材前,**必須先讀取本規範**並嚴格遵循。本文件取代過往所有版本(v2、v3.0–v3.18.x 全部廢止)。
 
-**[English]** This specification is the unified visual standard for Win-House Group, applicable to all frontend interfaces, internal tools, external websites, presentation templates, AI-generated assets, and multi-language pages. Any AI, designer, or third-party partner producing visual materials for Win-House **must read this specification first** and follow it strictly. This document supersedes all previous versions (v2, v3.0–v3.17.x are deprecated).
+**[English]** This specification is the unified visual standard for Win-House Group, applicable to all frontend interfaces, internal tools, external websites, presentation templates, AI-generated assets, and multi-language pages. Any AI, designer, or third-party partner producing visual materials for Win-House **must read this specification first** and follow it strictly. This document supersedes all previous versions (v2, v3.0–v3.18.x are deprecated).
 
-**[简中]** 本规范为文浩集团统一视觉准则,适用于所有 frontend 界面、内部工具、对外网站、演示模板、AI 生成素材与跨语种页面。任何 AI、设计师、外包合作伙伴产出 Win-House 视觉素材前,**必须先读取本规范**并严格遵循。本文件取代过往所有版本(v2、v3.0–v3.17.x 全部废止)。
+**[简中]** 本规范为文浩集团统一视觉准则,适用于所有 frontend 界面、内部工具、对外网站、演示模板、AI 生成素材与跨语种页面。任何 AI、设计师、外包合作伙伴产出 Win-House 视觉素材前,**必须先读取本规范**并严格遵循。本文件取代过往所有版本(v2、v3.0–v3.18.x 全部废止)。
 
 ---
 
@@ -33,21 +33,21 @@
 - 文字以**黑、灰為主**(`--text-1` / `--text-2`)。
 - **白字僅用於深底色**(Hero、深色按鈕、實心標籤);若搭配底色,需確保對比充足。
 - **一般白底時禁用藍色字**——藍色僅作為色塊填充、邊框,或出現在深底色上。
-- 小型文字(標籤、token 名)若用金色,使用**深金 `--gold-hover` #AF7231**(非亮金 #DF9C41),確保白底可讀性。
+- 小型文字(標籤、token 名)若用金色,使用**深金 `--gold-ink` #8A5820**(v3.19.0;非亮金 #DF9C41,也不用 #AF7231,其白底對比僅 3.98),確保白底可讀性。
 - **表格、資料區塊避免全黑為底**(太重);使用淺色表面 `--surface-1`,黑底僅保留給 Hero。
 
 **[English]**
 - Text is primarily **black and gray** (`--text-1` / `--text-2`).
 - **White text only on dark backgrounds** (Hero, dark buttons, solid tags); ensure sufficient contrast when paired with color.
 - **No blue text on plain white backgrounds** — blue only as fill, border, or on dark surfaces.
-- For small text in gold, use **deep gold `--gold-hover` #AF7231** (not bright #DF9C41) for white-background legibility.
+- For small text in gold, use **deep gold `--gold-ink` #8A5820** (v3.19.0; not bright #DF9C41, and not #AF7231 whose contrast on white is only 3.98) for white-background legibility.
 - **Avoid full-black backgrounds for tables/data blocks** (too heavy); use light `--surface-1`, reserve black for Hero only.
 
 **[简中]**
 - 文字以**黑、灰为主**(`--text-1` / `--text-2`)。
 - **白字仅用于深底色**(Hero、深色按钮、实心标签);若搭配底色,需确保对比充足。
 - **一般白底时禁用蓝色字**——蓝色仅作为色块填充、边框,或出现在深底色上。
-- 小型文字(标签、token 名)若用金色,使用**深金 `--gold-hover` #AF7231**(非亮金 #DF9C41),确保白底可读性。
+- 小型文字(标签、token 名)若用金色,使用**深金 `--gold-ink` #8A5820**(v3.19.0;非亮金 #DF9C41,也不用 #AF7231,其白底对比仅 3.98),确保白底可读性。
 - **表格、数据区块避免全黑为底**(太重);使用浅色表面 `--surface-1`,黑底仅保留给 Hero。
 
 ### Core Brand · 核心品牌色(單一)
@@ -65,7 +65,8 @@
 | `--surface-1` | `#F5F5F5` | In-card secondary surface · 卡內次層(表頭、標籤底) |
 | `--surface-2` | `#FAFAFA` | In-card tertiary surface · 卡內三層(輸入框底) |
 | `--text-1` | `#1A1A1A` | Primary text · 主文字 |
-| `--text-2` | `#737373` | Secondary text · 次文字 |
+| `--text-2` | `#5C5C5C` | Secondary text · 次文字 (**v3.19.0**: was #737373; darkened so it holds 4.5:1 on light-gray and glass surfaces · 由 #737373 加深,在淺灰底與玻璃面板上仍達 4.5 對比) |
+| `--gold-ink` | `#8A5820` | **Gold text (v3.19.0)** · 金色文字專用(白底對比 6.0) |
 | `--text-3` | `#A3A3A3` | Tertiary text · 輔助文字 |
 | `--border` | `#E5E5E5` | Divider / table border · 分隔線與表格線 |
 | `--card-border` | `#ECECEA` | **Card border (v3.10)** · 卡片柔邊框 |
@@ -84,8 +85,32 @@
 | `--shadow-card` | `0 1px 2px rgba(28,25,20,0.03), 0 10px 30px rgba(28,25,20,0.06)` |
 | `--shadow-elevated` | `0 2px 6px rgba(28,25,20,0.05), 0 20px 48px rgba(28,25,20,0.10)` |
 
+### 🌙 Dark Theme · 深色主題 (v3.19.0)
+
+**[繁中]** v3.19.0 起提供正式的深色主題,以 `<html data-theme="dark">` 切換;`Win-House-Tokens.css` 已內建對應值。深色主題只換表面與文字色,Data Palette、領域配色、Logo 規則不變。深底一律搭配反白商標。
+
+**[English]** From v3.19.0 an official dark theme is available via `<html data-theme="dark">`; `Win-House-Tokens.css` ships the values. Only surfaces and text change — Data Palette, domain mapping and logo rules stay the same. Dark surfaces always pair with the white wordmark.
+
+**[简中]** v3.19.0 起提供正式的深色主题,以 `<html data-theme="dark">` 切换;`Win-House-Tokens.css` 已内置对应值。深色主题只换表面与文字色,Data Palette、领域配色、Logo 规则不变。深底一律搭配反白商标。
+
+| Token | Light · 淺色 | Dark · 深色 |
+|---|---|---|
+| `--page-bg` | `#F4F4F3` | `#0E0E0E` |
+| `--bg` | `#FFFFFF` | `#141414` |
+| `--surface-1` | `#F5F5F5` | `#1E1E1E` |
+| `--surface-2` | `#FAFAFA` | `#242424` |
+| `--text-1` | `#1A1A1A` | `#F2F2F2` |
+| `--text-2` | `#5C5C5C` | `#A3A3A3` |
+| `--text-3` | `#A3A3A3` | `#7A7A7A` |
+| `--border` | `#E5E5E5` | `#333333` |
+| `--card-border` | `#ECECEA` | `#2A2A2A` |
+| `--gold` | `#DF9C41` | `#E5A752` |
+| `--gold-ink` | `#8A5820` | `#E5A752` |
+| `--sem-green` / `--sem-red` | `#5D8722` / `#C9302C` | `#7FB23A` / `#E5564F` |
+| `--track` | `#E2DDD6` | `#3A3633` |
+
 **v3.11 Section-card layout · Section 卡片化**:
-- Every content `section` is a **white card** (`--bg` + `--card-border` + `--shadow-card`, radius 32px, padding 48px) floating on the light-gray page. Sidebar is white with a soft right border.
+- Every content `section` is a **white card** (`--bg` + `--card-border` + `--shadow-card`, radius 28px, padding 48px) floating on the light-gray page. Sidebar is white with a soft right border.
 - **In-card elements carry no resting shadow** — containers inside a section card (demo blocks, tables, sub-cards) use white background + thin `--card-border` only. Shadows on hover are allowed as interaction feedback. Only section cards (and the page-level Hero) cast resting shadows. 一個畫面上「會浮的」只有 section 大卡;卡內元素靠細邊框分層,不疊陰影。
 
 ### Data Palette · 數據視覺化專用 · 数据可视化专用
@@ -229,24 +254,29 @@ The Bipolar Accent pattern is updated in v3.11 to the Western convention, unifyi
 | Level | Font | Size | Weight | Line | Letter | Antonio? |
 |---|---|---|---|---|---|---|
 | Display LG | **Antonio** | 88px | 500 | 0.95 | -0.025em | ✅ |
-| Section Title | **Antonio** | 72px | 500 | 1.0 | -0.02em | ✅ |
+| Section Title | **Antonio** | 56px | 500 | 1.0 | -0.02em | ✅ |
 | Hero Title | **Antonio** | 88px | 400 | 0.95 | -0.025em | ✅ |
 | Hero Meta Numerals (emphatic) | **Antonio** | 36px | 500 | 1.0 | -0.02em | ✅ |
 | WINGO Origin Letter | **Antonio** | 56px | 500 | 1.0 | -0.025em | ✅ |
 | Slogan (brand) | **Antonio** | 28px | 500 | 1.2 | 0.02em | ✅ |
 | Logo (W mark) | **Antonio** | 16px | 700 | 1.0 | -0.02em | ✅ |
 | Subtitle | Noto Sans | 28px | 300 | 1.3 | 0.02em | ❌ |
-| H2 / Block Title | Noto Sans | 24px | 600 | 1.4 | 0.01em | ❌ |
-| Card Title | Noto Sans | 22px | 600 | 1.4 | 0.01em | ❌ |
+| H2 / Block Title | Noto Sans | 28px | 600 | 1.35 | 0.01em | ❌ |
+| Card Title | Noto Sans | 20px | 600 | 1.4 | 0.01em | ❌ |
 | Stat Value (numerals) | Noto Sans | 48px | 600 | 1.0 | -0.02em | ❌ |
 | Slogan body | Noto Sans | 20px | 400 | 1.65 | 0.01em | ❌ |
-| Body | Inter + Noto | 14px | 300 | 1.7 | - | ❌ |
-| Data / Label | Inter | 11–13px | 500–700 | 1.2 | 0.08–0.1em (uppercase) | ❌ |
+| Body | Inter + Noto | 16px | 400 | 1.7 | - | ❌ |
+| Data / Label | Inter | 13px (table header 12px) | 500–600 | 1.3 | 0.02em (no uppercase) | ❌ |
+
+**v3.19.0 changes · v3.19.0 調整**:
+- Body is **16px / 400** (was 14px / 300) — thin small type is hard to read on screens, especially for senior staff. · 內文改為 16px／400,細小字在螢幕上偏淡,年長同仁閱讀吃力。
+- Labels are **13px, sentence case, 0.02em** (was 11px uppercase 0.08em). Tiny tracked capitals are no longer used; minimum UI text size is 12px (chart axis ticks follow the Chart Gallery). · 標籤改為 13px、不轉大寫;介面文字最小 12px(圖表軸刻度依 Chart Gallery),不再使用全大寫加大字距的小標。
+- Section Title 72 → 56px, H2 24 → 28px, Card Title 22 → 20px, so the levels sit further apart. · 區段標題、H2、卡片標題重新拉開層級。
 
 **Note · 注意 · 注意**:
-- Do NOT use JetBrains Mono. Inter 600 with letter-spacing 0.08em achieves the same hierarchical clarity.
-- 不使用 JetBrains Mono。Inter 600 配 letter-spacing 0.08em 達到相同的層級辨識度。
-- 不使用 JetBrains Mono。Inter 600 配 letter-spacing 0.08em 达到相同的层级辨识度。
+- Do NOT use JetBrains Mono. Inter 600 achieves the same hierarchical clarity.
+- 不使用 JetBrains Mono。Inter 600 即可達到相同的層級辨識度。
+- 不使用 JetBrains Mono。Inter 600 即可达到相同的层级辨识度。
 
 ### Google Fonts Import
 
@@ -258,23 +288,22 @@ The Bipolar Accent pattern is updated in v3.11 to the Western convention, unifyi
 
 ## 📏 03 · Spacing · 間距
 
-**Base 4px rhythm, +5% comfort scale (v3.15.0) · 4px 基底節奏,v3.14.0 整體留白 +5%**
+**Strict 4px grid (v3.19.0) · 嚴格 4px 網格**
 
-> v3.14.0 起,留白整體上調約 5% 提升呼吸感。**標籤 `.tag` 內距固定維持 `4px / 12px` 不受影響**(刻意釘住,保持標籤緊湊)。
+> v3.19.0 起間距回到 4 的倍數(取消 v3.14.0 的 +5% 尺度),工程對齊與計算更單純。**標籤 `.tag` 內距固定 `4px / 12px`**。
+> From v3.19.0 spacing returns to multiples of 4 (the v3.14.0 +5% comfort scale is retired). Tag padding stays pinned at `4px / 12px`.
 
-| Token | Value (v3.15.0) | was | Usage |
+| Token | Value (v3.19.0) | was (v3.14–v3.18) | Usage |
 |---|---|---|---|
 | `--sp-1` | 4px | 4px | Inline gap, icon padding |
 | `--sp-2` | 8px | 8px | Small gap |
-| `--sp-3` | 13px | 12px | Card inner gap |
-| `--sp-4` | 17px | 16px | Card padding |
-| `--sp-5` | 25px | 24px | Section element gap |
-| `--sp-6` | 34px | 32px | Large card padding |
-| `--sp-7` | 50px | 48px | Section vertical |
-| `--sp-8` | 67px | 64px | Major section |
-| `--sp-9` | 92px | 88px | Hero / page padding |
-
-> 注意:`.tag` 內距 (`4px 12px`) 與 `.stat-delta` 內距已硬寫為固定值,**不**綁定 `--sp-3`,故不隨上表變動。
+| `--sp-3` | 12px | 13px | Card inner gap |
+| `--sp-4` | 16px | 17px | Card gap / small padding |
+| `--sp-5` | 24px | 25px | Card padding, section element gap |
+| `--sp-6` | 32px | 34px | Large card padding, page margin |
+| `--sp-7` | 48px | 50px | Section vertical |
+| `--sp-8` | 64px | 67px | Major section |
+| `--sp-9` | 96px | 92px | Hero / page padding |
 
 **Indicator color rule · 標示軸線配色 · 标示轴线配色**:
 When visualizing the spacing scale (bars, rulers, guides), use **mid gray (`--text-2` #737373) as the default**, reserving gold only for a single accent (e.g., the largest value). This keeps the "80% black-gray / 20% gold" ratio. Do not make all spacing indicators gold.
@@ -286,12 +315,12 @@ When visualizing the spacing scale (bars, rulers, guides), use **mid gray (`--te
 
 | Token | Value | Usage |
 |---|---|---|
-| `--r-sm` | 4px | Tag, badge |
-| `--r-md` | 8px | Input, small button |
-| `--r-lg` | 16px | Small card |
-| `--r-xl` | 28px | Mid card |
-| `--r-2xl` | 32px | Large card, hero block |
-| `--r-pill` | 9999px | Button, pill |
+| `--r-md` | 8px | Input, table wrapper · 輸入框、表格外框 |
+| `--r-card` | 28px | **All cards and panels (v3.19.0)** · 所有卡片與面板統一用這一個 |
+| `--r-pill` | 9999px | Button, tag, pill, nav bar, floating toolbar · 按鈕、標籤、膠囊、導覽列、工具列 |
+| `--r-sm` · `--r-lg` · `--r-xl` · `--r-2xl` | 4 / 16 / 28 / 32px | Legacy, kept for existing pages only · 舊值,僅供既有頁面相容,新作品不用 |
+
+> **v3.19.0**: new work uses three radii only — 8px, 28px, pill. · 新作品只用三種圓角。
 
 ### Motion · 動效 (v3.12)
 
@@ -329,12 +358,14 @@ Apple-style easing, unified across all interactive elements:
   letter-spacing: 0.03em;
 }
 .btn-primary { background: #1A1A1A; color: #FFFFFF; }
-.btn-gold { background: #DF9C41; color: #FFFFFF; }  /* updated from #C9941F → uses Data Gold */
+.btn-gold { background: #DF9C41; color: #1A1A1A; }  /* v3.19.0: dark text — white on gold is only 2.34:1 */
 .btn-secondary { background: transparent; color: #1A1A1A; border: 1px solid #D4D4D4; }
-.btn-ghost { background: transparent; color: #737373; padding: 12px; }
+.btn-ghost { background: transparent; color: #5C5C5C; padding: 12px; }
 ```
 
-**Note**: Gold button uses **white text** (not black). Gold uses Data Palette's `#DF9C41` since v3.9.6.
+**Note (v3.19.0)**: Gold button uses **dark text `#1A1A1A`** (contrast 7.43). White text on gold measures 2.34:1 and fails accessibility, so the earlier white-text rule is reversed. · 金色按鈕改配深色字;白字在金底對比僅 2.34,不合格,原「金底白字」規則自 v3.19.0 起反轉。
+
+**Labels · 命名**: name buttons after the action — 「下載報價單」「查詢交期」, not 「了解更多」「立即開始」. One primary button per block. Hover changes background only; press is `scale(0.97)`; nothing translates. · 按鈕用動作命名;一個區塊一個主要按鈕;hover 只換底色、不位移。
 
 ### Data Table · 資料表格 (v3.15.0)
 
@@ -343,9 +374,9 @@ The core component for passive-components business: part-number lists, quotation
 **Rules · 規則**:
 - Part numbers (`td.pn`): **Inter 600**, letter-spacing 0.02em · 料號用 Inter 600
 - Numeric columns (`.num`): **right-aligned + `font-variant-numeric: tabular-nums`** — prices and stock digits align vertically · 數字欄右對齊+等寬數字
-- Header: `--surface-1` bg, Inter 11px uppercase, 0.08em tracking · 表頭淺灰底
+- Header: `--surface-1` bg, 12px / 600, sentence case (v3.19.0) · 表頭淺灰底,12px,不轉大寫
 - Row hover: `--surface-2` highlight; rows separated by 1px `--border` · hover 行高亮
-- Status tags (pill): in stock = green `--sem-green` 12% bg / low = yellow `--gold-hover` text on 14% gold bg / out = red `--sem-red` 10% bg · 狀態標籤:充足綠/吃緊黃/缺貨紅
+- Status tags (pill, **solid fill + white text, v3.19.0**): in stock = `--tag-up` #476A18 / low = `--tag-warn` #8A5820 / out = `--tag-down` #B02A26 · 狀態標籤一律實色底反白字:充足綠/吃緊深金/缺貨紅
 - Wrapper `.data-table-wrap`: white bg + `--card-border`, radius 12px, `overflow-x: auto`, **no resting shadow** (in-card rule)
 - Density: standard 44px row; compact 36px (`.data-table-compact`) for dense inventory/BOM views · 標準/緊湊兩種密度
 - First column (part no.) may be frozen for long tables · 長表格首欄可凍結
@@ -465,7 +496,7 @@ The core component for passive-components business: part-number lists, quotation
 .card {
   background: #FFFFFF;                       /* white card on light-gray page */
   border: 1px solid #ECECEA;                 /* --card-border, soft */
-  border-radius: 32px;
+  border-radius: 28px;                       /* --r-card (v3.19.0) */
   padding: 24px;
   box-shadow: 0 1px 2px rgba(28,25,20,0.03), 0 10px 30px rgba(28,25,20,0.06);  /* warm soft shadow */
 }
@@ -480,8 +511,8 @@ The core component for passive-components business: part-number lists, quotation
 **卡片數字階層(實測值,照用)**
 - 主數字 `.sc-big` / `.dc-big`:**Noto Sans 700**,28–34px,letter-spacing −0.02em,line-height 1.1;單位 `small` 14–15px / 500,色 `--text-3`。
 - 超大主數字 `.bc-big`(單一焦點卡):38px / 700,letter-spacing −0.03em。
-- 標題 `.sc-title`:Inter/Noto 600,11.5–13px,色 `--text-2`(次級灰)。
-- 副標 `.sc-sub`:11px,色 `--text-3`。
+- 標題 `.sc-title`:Inter/Noto 600,13px,色 `--text-2`(次級灰)。
+- 副標 `.sc-sub`:12px,色 `--text-2`(v3.19.0:最小 12px)。
 - KPI 分數 `.ki-score`:24px / 700;`small` 12px / 500 `--text-3`。
 
 **進度條 `.kbar`(達成率,核心元件)**
@@ -505,10 +536,10 @@ The core component for passive-components business: part-number lists, quotation
 - 加分指標 `.is-bonus`:橘 `color:#AF7231; background:rgba(223,156,65,.16)`。
 
 **Delta 膠囊**(統計卡漲跌,語意色實心白字)
-- `.up` → `--sem-up` #5D8722;`.down` → `--sem-down` #C9302C;`.warn` → `--sem-warn` #DF9C41。
+- `.up` → `--tag-up` #476A18;`.down` → `--tag-down` #B02A26;`.warn` → `--tag-warn` #8A5820(v3.19.0:三色都加深一階,白字對比皆 ≥ 6.0;亮金 #DF9C41 配白字僅 2.34,不再使用)。
 
 **展開互動**
-- hover:`transform:translateY(-2px)` + `--shadow-elevated`。
+- hover:只加 `--shadow-elevated`,**不位移**(v3.19.0;每張卡都浮起會讓頁面亂動)。
 - 展開鈕 `.bc-exp`:22×22、`--text-3`,展開時 `transform:rotate(180deg)`;展開卡 `z-index` 提升、明細區內部捲動。
 
 ### Tag
@@ -518,12 +549,11 @@ Tags use **solid fill** (v3.15.0) for a crisp, high-contrast look — dark or do
 ```css
 .tag {
   font-family: 'Inter', sans-serif;
-  font-size: 11px;
+  font-size: 13px;          /* v3.19.0: was 11px uppercase */
   font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  letter-spacing: 0.02em;
   padding: 4px 12px;
-  border-radius: 4px;
+  border-radius: 9999px;    /* v3.19.0: pill */
   border: 1px solid transparent;
   background: #1A1A1A;   /* solid dark by default */
   color: #FFFFFF;
@@ -531,13 +561,71 @@ Tags use **solid fill** (v3.15.0) for a crisp, high-contrast look — dark or do
 ```
 
 **Variants · 變體**:
-- `.tag-gold` → solid gold #DF9C41, white text
+- `.tag-gold` → solid deep gold `--tag-warn` #8A5820, white text (v3.19.0; white on bright gold #DF9C41 fails contrast)
 - `.tag-solid` → solid dark (same as default)
 - `.tag-slate` → light gray + border (the one quiet/neutral variant)
 - `.tag-net / -auto / -ind / -power / -consumer` → solid domain color (see domain mapping), white text
 - `.tag-red` → **light red bg + red text only** (Logo Red #E1251B must never be a solid UI background — rule preserved)
 
-> **Status pills are different**: in Data Table, `.table-tag.ok/.low/.out` keep their **light-tint background with deep-color text** (not solid). They appear densely inside tables, where solid fills would be visually noisy. Solid fill is for standalone classification/domain tags; light-tint is for in-table status. · 資料表狀態膠囊維持淡底深字,不套實心。
+**Semantic tag tokens (v3.19.0) · 語意標籤色** — every tag is a solid fill with white text, in tables too · 標籤一律實色底、反白字,表格內也一樣:
+
+| Token | HEX | Use · 用途 | White-text contrast |
+|---|---|---|---|
+| `--tag-up` | `#476A18` | In stock, up, on target · 充足、上漲、達標 | 6.28 |
+| `--tag-warn` | `#8A5820` | Warning, low · 警示、吃緊 | 6.00 |
+| `--tag-down` | `#B02A26` | Out of stock, down, at risk · 缺貨、下跌、未達標 | 6.55 |
+| `--tag-neutral` | `#1A1A1A` (dark theme `#4A4A4A`) | General info · 一般資訊 | 17.4 |
+| `--tag-text` | `#FFFFFF` | Text on every tag · 所有標籤文字 | — |
+
+> v3.19.0 retires the light-tint status pill. The only remaining tinted tag is `.tag-red` (Logo Red may never be a solid fill). · 淡底深字的狀態膠囊自 v3.19.0 起停用;唯一保留淡底的是 `.tag-red`(品牌紅不可作實色底)。
+
+### 🪟 Glass Dashboard · 玻璃儀表板 (v3.19.0)
+
+**[繁中]** 儀表板與內部工具首頁改用「玻璃儀表板」表面系統:暖灰底層 `--canvas` 加一處金色光暈,上面的面板一律是高遮蔽玻璃 `--glass`(遮蔽度 78%)。面板只有這一種,不混用白色實色卡。文件、表單、官網內頁、PDF 與列印稿不使用玻璃,維持 Section 01 的層次系統。圖表規則(Chart Gallery)、達成率三色帶、Data Palette 全部不變。
+
+**[English]** Dashboards and internal-tool home screens use the Glass Dashboard surface system: a warm-gray `--canvas` with one gold halo, and every panel on it is the same high-opacity glass `--glass` (78%). There is one panel type only — no mixing with solid white cards. Documents, forms, website inner pages, PDFs and print keep the elevation system of Section 01. Chart rules, achievement bands and the Data Palette are unchanged.
+
+**[简中]** 仪表板与内部工具首页改用「玻璃仪表板」表面系统:暖灰底层 `--canvas` 加一处金色光晕,上面的面板一律是高遮蔽玻璃 `--glass`(遮蔽度 78%)。面板只有这一种,不混用白色实色卡。文件、表单、官网内页、PDF 与打印稿不使用玻璃,维持 Section 01 的层次系统。图表规则、达成率三色带、Data Palette 全部不变。
+
+| Token | Light · 淺色 | Dark · 深色 | Role · 用途 |
+|---|---|---|---|
+| `--canvas` | `#E9E6E1` | `#0E0E0E` | Dashboard ground · 儀表板底層 |
+| `--glow-gold` | `rgba(223,156,65,0.40)` | `rgba(223,156,65,0.32)` | The one gold halo per page · 金色光暈,一頁一處 |
+| `--glow-ink` | `rgba(26,26,26,0.14)` | `rgba(255,255,255,0.10)` | Neutral halo · 中性光暈 |
+| `--glass` | `rgba(255,255,255,0.78)` | `rgba(26,26,26,0.72)` | Every panel, nav bar and toolbar · 所有面板、導覽列、工具列 |
+| `--glass-edge` | `rgba(255,255,255,0.60)` | `rgba(255,255,255,0.08)` | Top-edge highlight · 上緣高光 |
+| `--glass-blur` | `12px` | `12px` | Backdrop blur · 背景模糊量 |
+| `--glass-shadow` | `0 4px 24px rgba(0,0,0,0.06), 0 1px 4px rgba(0,0,0,0.04), inset 0 1px 0 rgba(255,255,255,0.5)` | `0 4px 24px rgba(0,0,0,0.30), inset 0 1px 0 rgba(255,255,255,0.08)` | Panel shadow · 面板陰影 |
+| `--bar-mute` | `#D6D3CE` | `#3A3A3A` | Non-current bars in a trend chart · 趨勢圖非當期長條 |
+
+```css
+.wh-canvas { position: relative; overflow: hidden; background: var(--canvas); padding: var(--sp-6); }
+.wh-canvas::before {                 /* the one gold halo */
+  content: ""; position: absolute; width: 420px; height: 420px; left: -90px; top: -150px;
+  border-radius: 50%; background: var(--glow-gold); filter: blur(56px); pointer-events: none;
+}
+.wh-canvas > * { position: relative; }
+.wh-glass {
+  background: var(--glass);
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(1.4);
+  backdrop-filter: blur(var(--glass-blur)) saturate(1.4);
+  box-shadow: var(--glass-shadow);
+  border-radius: var(--r-card);      /* 28px; nav bar and toolbar use --r-pill */
+}
+```
+
+**Rules · 規則**:
+- **One panel type** · 面板只有一種:KPI 卡、圖表卡、表格卡、導覽列、浮動工具列都用 `.wh-glass`;不加邊框,hover 不位移。
+- **Where** · 適用範圍:KPI 儀表板、案件儀表板、內部工具首頁、簡報展示。**不適用**:長文、表單、純白頁面、PDF、列印稿。
+- **Gold** · 金色:`--glow-gold` 一頁一處;面板上的金色只給當期數據(趨勢圖當期長條,其餘用 `--bar-mute`)與金色按鈕。
+- **Navigation** · 導覽:膠囊形分段切換放在玻璃上,選取中的項目用深底白字(`--text-1` 底);白底在高遮蔽玻璃上分辨不出來。
+- **Tags** · 標籤:實色底反白字(見 Tag)。語意色文字不直接壓在玻璃上。
+- **KPI numerals** · KPI 數字:6 張小卡沿用 v3.15.0 的 28–34px;4 張以內的總覽卡可放大到 44px / 600。一頁 KPI 卡仍以 4–6 張為限。
+- **Contrast** · 對比:任何文字在玻璃上(含壓到金色光暈處)都要 ≥ 4.5:1;`--text-1`、`--text-2` 已驗證通過。
+- **Not used** · 不使用:影片背景、雜訊紋理、漸層字、發光按鈕、多於一種的玻璃遮蔽度。
+- **Dashboard Patterns 的「no glow gradients」** 指圖表與資料元素;底層這一處靜態金色光暈是唯一例外。
+- **Existing dashboards** · 既有儀表板:KPI Dashboard v17 等於下次改版時換用本表面系統;五層閱讀架構、開工三問、KPI 紀律照舊。
+
 
 ---
 
@@ -717,17 +805,24 @@ These violate the design system. NEVER use:
 | Bright/fluorescent yellow | `--sem-yellow` #DF9C41 (muted warm) |
 | Serif Chinese fonts (宋體) | Noto Sans TC/SC sans-serif |
 | Logo Red #E1251B as background fill | Logo only |
-| JetBrains Mono / Fira Code | Inter 600 + uppercase letter-spacing |
+| JetBrains Mono / Fira Code | Inter 600 |
 | **Red-up / Green-down (Greater-China convention)** | **Green=up / Red=down / Yellow=warn (Western convention, v3.11)** |
-| Black text on Gold button | White text on Gold button |
+| White text on Gold button (2.34:1, reversed in v3.19.0) | Dark text `#1A1A1A` on Gold button |
 | "Bald Eagle / 白頭海鵰" species | Just "Eagle / 老鷹" |
 | WINGO in formal external materials | WINGO internal only |
 | Antonio for regular card titles, buttons, part numbers | Noto Sans / Inter |
 | Gold over 10% of viewport area | Keep Gold 5–10% for accent only |
 | Data palette as primary brand identity | Data palette for charts + accent usage |
+| **Tiny uppercase letter-spaced labels (11px, 0.08em)** (v3.19.0) | **13px sentence-case labels; minimum UI text size 12px** |
+| **Light-tint status pills with colored text** (v3.19.0) | **Solid `--tag-*` fill with white text** |
+| **Cards that lift/translate on hover** (v3.19.0) | **Background or shadow change only** |
+| **Mixing glass panels with solid white cards on one dashboard** (v3.19.0) | **One panel type: `--glass`** |
+| **Glass on documents, forms, PDFs, print** (v3.19.0) | **Section 01 elevation system (light-gray page + white cards)** |
+| **Gradient text, glowing buttons, noise textures, video backgrounds** (v3.19.0) | **Flat fills; one static `--glow-gold` halo on dashboards only** |
+| **Empty buzzwords: 一站式、無縫、賦能、全方位** (v3.19.0) | **Plain wording; buttons named after their action** |
 | **Full-black background for tables/data blocks** | **Light surfaces (`--surface-1`); reserve black for Hero only** |
 | **Blue text on white background** | **Black/gray text; blue only as fill/border or on dark surfaces** |
-| **Bright gold #DF9C41 as small text on white** | **Deep gold `--gold-hover` #AF7231 for small text (better contrast)** |
+| **Bright gold #DF9C41 as small text on white** | **Deep gold `--gold-ink` #8A5820 for small text (v3.19.0, contrast 6.0)** |
 
 ---
 
@@ -775,7 +870,7 @@ All Win-House design resources are hosted on GitHub Pages (win-house-group.githu
 
 > I am working with Win-House Group (文浩集團), a Taiwan-based passive electronic components distributor founded in 1987.
 >
-> Before producing any visual or frontend output, you MUST follow our Design System v3.15.0 (KPI Dashboard v17 baseline). Fetch the full spec from:
+> Before producing any visual or frontend output, you MUST follow our Design System v3.19.0. Fetch the full spec from:
 > https://win-house-group.github.io/win-house-brand-assets/design-system/SPEC.md
 >
 > Or view the interactive spec page:
@@ -795,7 +890,7 @@ All Win-House design resources are hosted on GitHub Pages (win-house-group.githu
 >   2. *From data*: "My columns are 【…】. What analysis blocks and charts does this support? What's missing?"
 >   3. *Summary*: "Here is this period's data 【…】. Write a management summary: findings / causes / recommended actions."
 >   4. *Health check*: "Here is my dashboard structure 【…】. Check: metric count, chart fit, reading order, decision support."
-> - **Elevation (v3.10+)**: light-gray page `--page-bg` #F4F4F3 + white section cards with soft warm shadows; in-card elements use thin `--card-border` #ECECEA, no nested shadows
+> - **Elevation (v3.10+, non-dashboard pages)**: light-gray page `--page-bg` #F4F4F3 + white section cards with soft warm shadows; in-card elements use thin `--card-border` #ECECEA, no nested shadows
 > - **Application Domain Mapping** (for industry charts):
 >   - Optical 光通訊 → #E4AF79 (warm light)
 >   - Automotive 汽車 → #2677A5 (deep blue)
@@ -807,7 +902,11 @@ All Win-House design resources are hosted on GitHub Pages (win-house-group.githu
 >   - Drone 無人機 → #90A74A (olive)
 >   - AR / Satellite → #5D8722 (deep green)
 > - **Fonts**: Antonio for headings/Hero/Logo/**emphatic display numerals** (e.g., Hero meta stats); Noto Sans TC/SC for Chinese + regular card titles + stat values; Inter for UI/data labels
-> - **Pill buttons** (radius 9999px), card radius 32px, base 4px spacing
+> - **Pill buttons** (radius 9999px, gold button uses dark text #1A1A1A), card/panel radius 28px, strict 4px spacing (4/8/12/16/24/32/48/64/96)
+> - **Text**: body 16px/400, labels 13px sentence case (no tiny uppercase), minimum 12px; secondary text #5C5C5C; gold text #8A5820
+> - **Tags**: solid fill + white text everywhere — up #476A18, warn #8A5820, down #B02A26, neutral #1A1A1A
+> - **Dashboards (v3.19.0 Glass Dashboard)**: warm-gray canvas #E9E6E1 with ONE gold halo; every panel, nav bar and toolbar is the same glass `rgba(255,255,255,0.78)` + `backdrop-filter: blur(12px)`; no solid white cards mixed in; no glass on documents, forms, PDFs
+> - **Dark theme**: `<html data-theme="dark">`, values in the tokens stylesheet
 > - **WINGO mascot** (eagle, NOT bald eagle) only for internal/warm scenarios — never for formal external output
 > - WINGO image: https://win-house-group.github.io/win-house-brand-assets/wingo/wingo-hi.png
 > - **Group Logo** (two variants):
@@ -898,7 +997,8 @@ Python + reportlab 直繪(非 HTML 轉檔)。核心: BaseDocTemplate + onPage �
 
 | Version | Date | Note |
 |---|---|---|
-| **v3.18.0** | 2026-08-18 | **Production** · **PDF standards unified**: former Section 12 **Case Study PDF Standard (Editorial Yellow)** removed entirely; **Minimal Editorial Warm-Neutral** promoted to Section 12 as the single standard for ALL PDF output (case studies, whitepapers, course notes, training materials, internal reports, manuals). `#FFC400` now banned in PDFs (web keeps Gold `#DF9C41`). Existing five Editorial Yellow case reports treated as historical. Version History renumbered back to Section 13. |
+| **v3.19.0** | 2026-12-11 | **Production** · **Glass Dashboard + readability pass.** New Section 06 **Glass Dashboard** (warm-gray `--canvas`, one gold halo, single high-opacity `--glass` panel type at 78% for all panels / nav / toolbar; dashboards and internal-tool home screens only). New **Dark Theme** (`data-theme="dark"`). **Tags**: solid fill + white text everywhere incl. in-table status pills (`--tag-up` #476A18 / `--tag-warn` #8A5820 / `--tag-down` #B02A26 / `--tag-neutral`), 13px sentence case, pill radius; light-tint status pills retired. **Contrast fixes**: `--text-2` #737373 → #5C5C5C; new `--gold-ink` #8A5820 for gold text; **Gold button text white → dark #1A1A1A** (earlier rule reversed). **Type**: body 14/300 → 16/400, labels 11px uppercase → 13px sentence case, Section Title 56, H2 28, Card Title 20. **Spacing** back to strict 4px grid (12/16/24/32/48/64/96; v3.14.0 +5% scale retired). **Radius**: `--r-card` 28px for all cards/panels; 4/16/32 legacy. Cards no longer translate on hover. Seven new prohibition rows. Reviewed against Taste Skill (design-taste-frontend v2); glass treatment adapted from MotionSites "Dashboard UI". Section 12 PDF standard unchanged. |
+| v3.18.0 | 2026-08-18 | Production · **PDF standards unified**: former Section 12 **Case Study PDF Standard (Editorial Yellow)** removed entirely; **Minimal Editorial Warm-Neutral** promoted to Section 12 as the single standard for ALL PDF output (case studies, whitepapers, course notes, training materials, internal reports, manuals). `#FFC400` now banned in PDFs (web keeps Gold `#DF9C41`). Existing five Editorial Yellow case reports treated as historical. Version History renumbered back to Section 13. |
 | **v3.17.0** | 2026-08-18 | **Production** · New Section 13 **Document PDF Standard (Minimal Editorial Warm-Neutral · 極簡編輯白棕)**: default standard for all document-type PDFs (course notes, training materials, internal reports, manuals). Pure-white A4 (20/26/22mm margins) · warm-neutral palette (charcoal #2B2A28 · brown #8B6A4F · beige #F3EEE7 · taupe #C9B49C · hairline #D8D2CA) · tracked-out Black/Bold titles with taupe section numerals + EN kickers · four components (section header group, beige quote panel, borderless magazine table, tracker table with sand blocks) · font engineering rules (variable-font instancer `inplace=True` + unique name-table per weight to prevent reportlab weight collapse, verified via pdffonts) · SC edition via Noto Sans SC + OpenCC tw2s (no term conversion) · title-not-name rule for CN-bound training docs. Scope split codified: §12 Editorial Yellow = editorial case reports; §13 = document default; never mixed. Section 12 intro cross-ref added; Version History renumbered to Section 14. First production: Execution & Team Effectiveness course notes (TC/SC). |
 | **v3.16.0** | 2026-08-17 | **Production** · New Section 12 **Case Study PDF Standard (Editorial Yellow)**: dedicated visual language for editorial PDF reports (EMBA case studies / whitepapers). A4 · 52pt margins · single accent yellow `#FFC400` (≤20%, never as body text) over black/white/grey ≥80% · embedded Noto Sans TC (Black/Bold/Medium/Regular) · nine components (header yellow segment, cover black data panel, big yellow numerals, black verdict box, grey callout with yellow bar, STEP timeline with solid-yellow verdict tags, yellow bar charts, conclusion yellow line, unified footer) · 4–6 pages per report · no bullets · ASCII substitution rule for fullwidth math glyphs. Validated across five case reports (Japan / China / US current account / Taiwan semiconductors / NVIDIA). Version History renumbered to Section 13. |
 | **v3.15.0** | 2026-06-29 | **Production** · Synced to **KPI Dashboard v17** (Tim-approved implementation). (1) **Chart Gallery → concrete Chart.js rules**: line charts standardized (gray dashed target `#A3A3A3 [5,4]` + solid actual `#2D2A28` 2.5px with gradient fill + prior-period gold dashed `#DF9C41 [2,3]`); radar (gray target ring + filled actual); doughnut (72% cutout + centered-number plugin, over-budget→red); risk gauge as inline SVG segments green→gold→red. Legend bottom + usePointStyle + 9px axes codified. (2) **Achievement three-band scale** added as tokens: green ≥90 `--sem-up` / bronze 70–90 `#AF7231` / red <70 `--sem-down` / empty `--track` #E2DDD6 (also bar track & donut remainder). (3) **Stat/Data Card spec rewritten** to v17: 6 fixed-height 182px cards with expand, numeric hierarchy (28–38px / 700 / −0.02em), `.kbar` progress bar with `barViz` fill logic, weight badge `.ki-w` (blue key / bronze bonus), expand affordance. (4) AI prompt template updated (v17 chart mandate + white logo). |
